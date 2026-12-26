@@ -1,0 +1,72 @@
+{
+  "a": {
+    "source": "native",
+    "platform": "example",
+    "metric": "views",
+    "definition": "example definition v1",
+    "unit": "count",
+    "age_hours": 72,
+    "format": "short",
+    "traffic": "organic",
+    "audience": "sample segment",
+    "period": "same sample window",
+    "variant": "A",
+    "observations": [
+      {
+        "id": "a0",
+        "value": 10
+      },
+      {
+        "id": "a1",
+        "value": 20
+      },
+      {
+        "id": "a2",
+        "value": 30
+      },
+      {
+        "id": "a3",
+        "value": 40
+      },
+      {
+        "id": "a4",
+        "value": 50
+      }
+    ]
+  },
+  "b": {
+    "source": "native",
+    "platform": "example",
+    "metric": "views",
+    "definition": "example definition v1",
+    "unit": "count",
+    "age_hours": 72,
+    "format": "short",
+    "traffic": "organic",
+    "audience": "sample segment",
+    "period": "same sample window",
+    "variant": "B",
+    "observations": [
+      {
+        "id": "b0",
+        "value": 20
+      },
+      {
+        "id": "b1",
+        "value": 30
+      },
+      {
+        "id": "b2",
+        "value": 40
+      },
+      {
+        "id": "b3",
+        "value": 50
+      },
+      {
+        "id": "b4",
+        "value": 60
+      }
+    ]
+  }
+}
