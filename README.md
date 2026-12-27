@@ -33,6 +33,23 @@ Supply a JSON object with exactly two keys, `a` and `b`. Each cohort has the fol
 
 Post identifiers must be unique within and across both groups. Unknown labels, incomparable fields, invalid values, and too few observations cause HOLD. Counts are integers; other values are finite nonnegative numbers bounded by 10^15. The configurable minimum sample defaults to five observations per group, which is a **screening threshold only**, not a statistically adequate sample guarantee. Use `--min-sample 10` to require ten.
 
+## Optional pinned observation evidence
+
+For version-sensitive cohorts, use both provenance flags and provide each observation with **four** fields: `id`, `value`, `revision_sha256` (exact independently reviewed media/packaging revision) and `evidence_sha256` (exact independently reviewed per-post metric receipt). Both digests are lowercase 64-digit SHA-256. Each evidence receipt must be unique across the cohorts; if multiple posts share an export, the reviewer can make separate per-post receipt records tied to their specific rows in that export.
+
+An independent supervisor prepares a JSON object mapping each exact post ID to `cohort_check.observation_fingerprint(cohort, row)`, and retains its **exact file byte digest separately**. This fingerprint binds the whole row plus all cohort metadata (except the observations array), not simply the revision digest. Review underlying source/measurement attribution before accepting a fingerprint. Recomputing a fingerprint from an untrusted submission is not independent approval.
+
+The following examples are synthetic and use fictional source hashes:
+
+```sh
+python cohort_check.py examples/versioned.json --provenance examples/versioned-proof.json --provenance-sha256 a68da362c64c375a586b344fd1b37fbd9fca1c788c4ce367358e9f269e0bc858
+python cohort_check.py examples/stale-version.json --provenance examples/versioned-proof.json --provenance-sha256 a68da362c64c375a586b344fd1b37fbd9fca1c788c4ce367358e9f269e0bc858
+```
+
+The first returns descriptive metrics with `evidence_binding: MATCH` and `provenance_authenticity_verified: false`. The second returns HOLD_PROVENANCE because one post revision changed. A changed value, age, definition, variant, any other bound label, missing/extra fingerprint, duplicate receipt, malformed digest or unavailable independent proof fails closed. Partial flags never fall back to legacy mode. Both input and manifest file reads are bounded at 16 MB; strict manifests contain at most 100,000 observations. Legacy two-field rows still work without either provenance option.
+
+The bindings do not authenticate a platform source, confirm actual media bytes, or prove that an audience saw a revision. Real human feedback and AI simulation are not interchangeable; a newly revised cut cannot inherit an old version's metrics merely by relabeling it. Preserve separate source receipts and independently verify exact revision and measurement before producing the trusted manifest. No network or model is called.
+
 ## What this is not
 
 - It does not fetch platform data, validate accounts, check source authenticity, or measure real-world performance automatically.
