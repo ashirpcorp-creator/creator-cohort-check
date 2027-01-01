@@ -126,6 +126,14 @@ def unique_object(pairs):
         result[key] = value
     return result
 
+def input_float(text):
+    value = float(text)
+    # A nonzero mantissa must not silently become an admissible zero
+    # measurement or match the fingerprint of an independently pinned zero.
+    if value == 0.0 and any(c in "123456789" for c in re.split("[eE]", text, maxsplit=1)[0]):
+        raise ValueError("Nonzero JSON number underflows to zero.")
+    return value
+
 def bounded(path):
     with path.open('rb') as f: raw=f.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:raise ValueError('Input too large')
@@ -152,7 +160,8 @@ def main(argv=None):
             print(json.dumps(hold("HOLD_PROVENANCE","Unable to verify independent manifest bytes.")))
             return 2
     try:
-        data = json.loads(bounded(args.input).decode("utf-8"), object_pairs_hook=unique_object)
+        data = json.loads(bounded(args.input).decode("utf-8"), object_pairs_hook=unique_object,
+                          parse_float=input_float)
         if not isinstance(data, dict) or set(data) != {"a", "b"}:
             result = hold("HOLD_INPUT", "Top-level keys must be a and b.")
         else:
