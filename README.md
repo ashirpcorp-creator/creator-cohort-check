@@ -31,7 +31,7 @@ Supply a JSON object with exactly two keys, `a` and `b`. Each cohort has the fol
 | variant | Distinct variant labels |
 | observations | Individual post observations, each with an exact `id` and numeric `value` |
 
-Post identifiers must be unique within and across both groups. Unknown labels, incomparable fields, invalid values, and too few observations cause HOLD. Counts are integers; other values are finite nonnegative numbers bounded by 10^15. The configurable minimum sample defaults to five observations per group, which is a **screening threshold only**, not a statistically adequate sample guarantee. Use `--min-sample 10` to require ten.
+Post identifiers must be unique within and across both groups. Exact unknown placeholders (the empty string, unknown, n/a, na, none, null, unverified, unspecified, and ?, case-insensitively), leading or trailing whitespace, incomparable fields, invalid values, and too few observations cause HOLD. Other strings are treated as supplied assertions, not interpreted for meaning: do not substitute phrases such as "not measured" or "unknown audience" for missing measurements. Record an unknown label as unknown and keep the comparison held until its evidence is verified. Counts are integers; other values are finite nonnegative numbers bounded by 10^15. The configurable minimum sample defaults to five observations per group, which is a **screening threshold only**, not a statistically adequate sample guarantee. Use `--min-sample 10` to require ten.
 
 ## Optional pinned observation evidence
 
